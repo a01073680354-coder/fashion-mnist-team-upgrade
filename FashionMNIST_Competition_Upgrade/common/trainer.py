@@ -1,8 +1,4 @@
-"""학습 루프를 담당하는 Trainer.
-
-수업의 Trainer와 같은 기본 입력 형식과 메서드(train, train_step)를 제공한다.
-x_test/t_test 자리는 테스트 데이터가 아닌 검증 데이터를 전달한다.
-"""
+"""미니배치 학습과 Epoch별 검증을 담당하는 Trainer."""
 import numpy as np
 from common.optimizer import SGD, Momentum, AdaGrad, Adam
 
@@ -14,7 +10,7 @@ class Trainer:
         self.network = network
         self.verbose = verbose
         self.x_train, self.t_train = x_train, t_train
-        self.x_test, self.t_test = x_test, t_test  # 여기서는 '검증' 데이터
+        self.x_test, self.t_test = x_test, t_test
         self.epochs = int(epochs)
         self.batch_size = int(mini_batch_size)
         self.evaluate_sample_num_per_epoch = evaluate_sample_num_per_epoch
