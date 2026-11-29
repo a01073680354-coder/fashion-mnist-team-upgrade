@@ -1,13 +1,4 @@
-"""Fashion-MNIST 다단계 성능 개선 실험 - 설치 없이 NumPy + 제공된 common 모듈 사용.
-
-모델 선정: 검증 데이터만 사용합니다. 선택된 한 모델만 마지막에 테스트합니다.
-안전 장치: 기존 Competition/network.pkl은 검증/테스트 정확도가 모두 개선된 경우에만 백업 후 교체합니다.
-
-예시:
-  python improve_model.py --mode smoke
-  python improve_model.py --mode search --team 5
-  python improve_model.py --mode search --team 5 --quick
-"""
+"""Fashion-MNIST 성능 개선용 구조·하이퍼파라미터 탐색."""
 import argparse
 import csv
 import json
@@ -29,7 +20,6 @@ BASELINE_HIDDEN = [256, 256, 256]
 DEFAULT_BASELINE_VAL = 0.8970
 DEFAULT_BASELINE_TEST = 0.8941
 
-# 구조, 학습률, 정규화, Dropout 등 총 여러 후보를 검증합니다.
 STRUCTURES = [
     [256, 256, 256], [256, 256, 128], [256, 192, 128],
     [256, 128, 128], [256, 128, 64], [192, 128, 64],
@@ -133,7 +123,6 @@ def train_once(config, train_x, train_y, val_x, val_y, epochs, seed,
     wait, prev_epoch = 0, 0
     histories = []
     for _ in range(trainer.max_iter):
-        # cosine 사용 시 매 Epoch 초에 학습률을 갱신합니다.
         if trainer.current_iter % trainer.iter_per_epoch == 0 and config['schedule'] == 'cosine':
             step = trainer.current_iter // trainer.iter_per_epoch
             fraction = step / max(1, epochs - 1)
@@ -147,7 +136,7 @@ def train_once(config, train_x, train_y, val_x, val_y, epochs, seed,
         if score > best_val:
             best_val, best_epoch = float(score), prev_epoch
             wait = 0
-            best_model = model  # 저장 직전에 참조를 넘기되 즉시 직렬화
+            best_model = model
             if destination is not None:
                 atomic_pickle(model, destination)
         else:
@@ -158,7 +147,6 @@ def train_once(config, train_x, train_y, val_x, val_y, epochs, seed,
             break
     if best_model is None:
         raise RuntimeError('학습 후 최고 검증 모델을 선택하지 못했습니다.')
-    # 최종 단계는 저장된 최고 Epoch 파일을 다시 불러옵니다.
     if destination is not None:
         with destination.open('rb') as f:
             best_model = pickle.load(f)
@@ -268,7 +256,6 @@ def main():
     for hidden in structures:
         run_screen(candidate(hidden), 'structure')
     structure_top = sorted([x for x in ranked if x[2].startswith('S')], key=lambda x: x[0], reverse=True)
-    # 첫 단계에서 구조를 고른 뒤 해당 구조에 학습률·정규화 후보를 적용합니다.
     best_structures = [s[1]['hidden'] for s in structure_top[:2]]
 
     print('\n[2] Adam 학습률/가중치 감소/스케줄 탐색', flush=True)
@@ -286,7 +273,6 @@ def main():
 
     ranked = sorted(ranked, key=lambda x: x[0], reverse=True)
     finals = []
-    # 스크리닝 1위만 믿지 않고 높은 순위 후보들을 전체 데이터에서 다시 학습합니다.
     for _, config, label in ranked:
         if key(config) not in {key(v[1]) for v in finals}:
             finals.append((label, config))
@@ -327,7 +313,6 @@ def main():
         print('빠른 기능 점검 결과이므로 기존 모델을 교체하거나 테스트하지 않습니다.', flush=True)
         outcome['decision'] = 'quick_mode_no_promotion'
     else:
-        # 여러 모델 가운데 검증 기준으로 단 1개를 결정한 뒤 마지막에 테스트합니다.
         with best_path.open('rb') as f:
             best_net = pickle.load(f)
         x_test, y_test = load_mnist(str(folder), kind='t10k')
