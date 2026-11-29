@@ -1,4 +1,8 @@
-# Fashion-MNIST 신경망 성능 개선 및 Competition 준비
+# 02. Fashion-MNIST 상세 개발 과정 · 실험 기록 · Competition 가이드
+
+[01. 프로젝트 요약 및 시작 안내](../README.md)
+
+이 문서는 개발 과정과 실험 기록, 실행 방법을 자세하게 정리한 자료입니다.
 
 ## 프로젝트 개요
 
@@ -201,7 +205,6 @@ FashionMNIST_Competition_Upgrade/
 │       ├── best_summary.json
 │       └── candidates/
 │           └── 0570dfa8910a.pkl
-├── DEVELOPMENT_LOG.md
 └── README.md
 ```
 
@@ -305,7 +308,7 @@ NumPy 2 계열에서 생성한 첫 제출 후보는 내부 경로 `numpy._core.m
 
 호환성 보완 제출 후보 `network.pkl`의 SHA-256은 `842c5dfeccf5a2cf674c39a4d365d4b95baab1aed3e0d45b45ee11bb05f0ffa9`입니다. 해당 PKL은 GitHub에 공개하지 않고 제출용 백업으로 관리하였습니다. 이 파일은 `common.multi_layer_net_extend.MultiLayerNetExtend` 및 `common.layers`에 의존하므로, 최종 평가 PC에서도 호환되는 모듈과 Python·NumPy 환경이 필요합니다.
 
-자세한 제출 점검 내용은 [Competition 제출 체크리스트](COMPETITION_SUBMISSION_CHECKLIST.md)에 정리하였습니다.
+자세한 제출 점검 사항은 아래 **13-4. 최종 제출 전 점검**에서 확인할 수 있습니다.
 
 ### 모의 평가 실행 방법
 
@@ -509,7 +512,7 @@ accuracy: 0.9
 
 ## 15. 문서 관리 기준
 
-개발 배경, 기준 모델 설정, 실험 자동화, 143회 실측 결과, 모의 Competition, 최종 제출 점검 및 발표 설명을 이 README에 통합하였습니다. 이전에 분리되어 있던 `DEVELOPMENT_LOG.md`, `IMPROVEMENT_GUIDE.md`, `발표용_개발정리.md`, `COMPETITION_SUBMISSION_CHECKLIST.md`는 기존 링크 호환을 위해 간단한 안내 문서로 유지하였으며, **최신 설명은 README를 기준으로 확인하도록 정리하였습니다.**
+개발 배경, 모델 구조 변경, 143회 실험 기록, 모의 Competition 결과, 제출 점검과 발표 설명을 이 README에 통합하였습니다. 기존의 중복 설명 문서는 삭제하였으며, 프로젝트 요약은 저장소 최상위 [README](../README.md)에 정리하였습니다.
 
 ## 참고 자료
 
