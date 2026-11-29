@@ -38,18 +38,23 @@
 
 실험 결과 CSV, JSON, 모델 PKL 및 Fashion-MNIST 원본 데이터는 로컬 컴퓨터에서 별도로 관리하였습니다. **이 저장소의 코드만 다운로드한다고 학습된 최종 PKL이 포함되는 것은 아닙니다.**
 
-## 4. 실행 환경
+## 4. VS Code에서 실행하는 방법
 
-Windows에서 기존 Conda 환경 `Neural_`을 사용하였습니다.
+기존 Conda 환경 `Neural_`을 Python 인터프리터로 선택한 후, VS Code에서 실행할 파일을 열고 **오른쪽 위 ▶ Run Python File** 버튼을 누르면 됩니다. 별도의 터미널 명령어를 입력할 필요는 없습니다.
 
-```powershell
-conda activate Neural_
-cd "C:\Users\a0107\.vscode\MCU\Neural_net\fashion-mnist-team-upgrade"
-python train_competition.py --mode smoke
-python deep_search.py --mode smoke
-```
+| 실행할 파일 | ▶ 버튼을 누르면 |
+|---|---|
+| `train_competition.py` | 기준 모델 학습 시작 |
+| `deep_search.py` | 기본 `standard` 탐색 시작 (51회) |
+| `improve_model.py` | 별도 모델 개선 탐색 시작 |
+| `verify_competition.py` | 저장된 모델 정상 작동 여부 점검 |
+| `Competition_Code_NeuralNet.py` | 교수님 모의 Competition 평가 실행 |
 
-기준 모델 학습과 심층 탐색을 다시 실행하는 방법은 [상세 README의 8절과 12절](FashionMNIST_Competition_Upgrade/README.md)에 설명하였습니다. 데이터셋과 필요한 패키지가 준비되어 있어야 하며, 현재 학습 코드 일부는 Matplotlib를 사용합니다.
+**주의:** `deep_search.py`의 기존 **143회 탐색은 `--budget deep` 옵션**으로 실행한 결과입니다. ▶ 버튼만 누르면 기본값인 51회 탐색이 실행됩니다. 학습 파일을 재실행하면 기존 결과가 덮어써질 수 있으므로 주의해야 합니다.
+
+`Competition_Code_NeuralNet.py` 실행 시에는 `test_data.pkl`과 `network_Team5.pkl` 경로가 올바른지 확인해야 합니다. 파일 경로를 `Path(__file__).resolve().parent` 기준으로 지정하거나 VS Code의 **Python › Terminal: Execute In File Dir** 설정을 사용하면 작업 폴더 차이로 인한 파일 검색 오류를 피할 수 있습니다.
+
+실행 옵션과 세부 실험 방법은 [02. 상세 개발 기록의 8절](FashionMNIST_Competition_Upgrade/README.md)에 정리하였습니다.
 
 ## 5. Competition 준비 상태
 
