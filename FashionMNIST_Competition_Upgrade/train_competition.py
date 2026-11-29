@@ -1,13 +1,4 @@
-"""Fashion-MNIST Competition 연습 및 구조 개선 실험.
-
-실행 예시:
-  python train_competition.py --mode smoke
-  python train_competition.py --mode prepare --team 5
-  python train_competition.py --mode search --team 5
-
-모델 선택에는 train/validation만 사용하고 test는 마지막에 한 번 평가한다.
-저장 객체는 common.multi_layer_net_extend.MultiLayerNetExtend 클래스이다.
-"""
+"""Trainer 기반 Fashion-MNIST 학습 및 Competition 모델 저장."""
 import argparse
 import csv
 import copy
@@ -21,7 +12,7 @@ from pathlib import Path
 
 import matplotlib
 if '--show' not in sys.argv:
-    matplotlib.use('Agg')  # 기본은 GUI 대기 없이 PNG 저장
+    matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -31,7 +22,7 @@ from mnist_reader import load_mnist
 
 ROOT = Path(__file__).resolve().parent
 STRUCTURE_CANDIDATES = [
-    [256, 256, 256],  # 기준 구조
+    [256, 256, 256],
     [256, 256, 128],
     [256, 192, 128],
     [256, 128, 128],
@@ -94,7 +85,6 @@ def load_dataset(path, seed):
 
 
 def load_test_dataset(path):
-    # 모델 선택과 학습이 모두 끝나고 나서만 테스트 파일을 읽는다.
     x_test, t_test = load_mnist(path, kind='t10k')
     return x_test.astype(np.float32) / 255.0, t_test
 
@@ -150,13 +140,12 @@ def save_csv(path, header, rows):
 
 def fit_with_trainer(train_x, train_t, val_x, val_t, hidden, config,
                      epochs, out=None, filename=None, keep_history=True, quiet=False):
-    # 학습 모델을 매번 새로 생성하여 후보 간 가중치가 섞이지 않게 한다.
     np.random.seed(config['seed'])
     network = make_network(hidden, config['decay'], config['dropout'],
                            use_bn=config['batchnorm'], use_dropout=config['use_dropout'])
     trainer = Trainer(
         network, train_x, train_t,
-        val_x, val_t,  # Trainer의 x_test 자리에 검증 데이터를 전달. 실제 test와 구분!
+        val_x, val_t,
         epochs=epochs,
         mini_batch_size=config['batch_size'],
         optimizer='adam', optimizer_param={'lr': config['lr']},
@@ -166,7 +155,7 @@ def fit_with_trainer(train_x, train_t, val_x, val_t, hidden, config,
     best_accuracy, best_epoch = -1.0, 0
     best_network, history, non_improving = None, [], 0
     for _ in range(trainer.max_iter):
-        loss = trainer.train_step()  # 교수님이 지정한 Trainer로 학습
+        loss = trainer.train_step()
         if trainer.current_iter % trainer.iter_per_epoch != 0:
             continue
         epoch = trainer.current_epoch
@@ -206,7 +195,6 @@ def save_training_plot(path, history):
 
 
 def search_candidates(x_train, t_train, x_val, t_val, args, output):
-    # 탐색 데이터는 고정해서 구조에 따른 차이를 비교한다. 테스트 데이터는 사용하지 않는다.
     x_small, t_small = x_train[:12000], t_train[:12000]
     xv_small, tv_small = x_val[:2000], t_val[:2000]
     rows = []
@@ -309,13 +297,11 @@ def main():
     print(f'최고 검증 정확도: {trained["best_val"]:.2%}, Epoch: {trained["best_epoch"]}')
     print(f'저장된 모델: {output / filename}')
     if args.mode != 'smoke':
-        # 연습 안내는 network.pkl, 최종 제출 예시는 network_TeamN.pkl로 명시되어 있어 둘 다 생성.
         shutil.copy2(output / filename, output / 'network.pkl')
         print('연습용 추가 저장:', output / 'network.pkl')
 
     test_acc, xt, tt = None, None, None
     if args.mode != 'smoke' and not args.skip_test:
-        # 테스트 데이터 파일은 모델과 최고 Epoch가 확정된 다음에만 읽는다.
         xt, tt = load_test_dataset(folder)
         predicted = predict_classes(chosen, xt)
         test_acc = float(np.mean(predicted == tt))
