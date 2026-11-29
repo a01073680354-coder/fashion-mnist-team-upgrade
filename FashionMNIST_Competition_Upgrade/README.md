@@ -232,6 +232,22 @@ conda activate Neural_
 cd "C:\Users\a0107\.vscode\MCU\Neural_net\fashion-mnist-team-upgrade"
 ```
 
+### 8-0. VS Code ▶ 버튼으로 실행
+
+기존 `Neural_` Conda 환경을 VS Code의 Python 인터프리터로 선택한 후, 실행할 Python 파일을 열어 오른쪽 위 **▶ Run Python File**을 누르면 됩니다. 별도 터미널 명령어 없이 실행할 수 있습니다.
+
+| 실행할 파일 | ▶ 버튼을 누르면 |
+|---|---|
+| `train_competition.py` | 기준 모델 학습 시작 |
+| `deep_search.py` | 기본 `standard` 탐색 시작 (51회) |
+| `improve_model.py` | 별도 모델 개선 탐색 시작 |
+| `verify_competition.py` | 저장된 모델 정상 작동 여부 점검 |
+| `Competition_Code_NeuralNet.py` | 교수님 모의 Competition 평가 실행 |
+
+**주의:** 기존의 143회 탐색은 `deep_search.py --budget deep` 설정을 적용한 결과입니다. 기본 ▶ 실행 시에는 51회 탐색이 시작되며, 재학습 과정에서 기존 결과 파일이 변경될 수 있습니다.
+
+`Competition_Code_NeuralNet.py` 실행 시 `test_data.pkl` 파일을 찾지 못한다면, 코드에서 `Path(__file__).resolve().parent`를 기준으로 파일 경로를 지정하거나 VS Code의 **Python › Terminal: Execute In File Dir** 옵션을 활성화하여 파일이 있는 폴더를 실행 위치로 사용해야 합니다.
+
 ### 8-1. 기능 점검
 
 ```powershell
