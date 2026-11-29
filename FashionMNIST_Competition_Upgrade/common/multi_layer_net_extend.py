@@ -1,8 +1,4 @@
-"""Competition 호환형 MultiLayerNetExtend (완전연결 신경망).
-
-교재 MultiLayerNetExtend의 공개 클래스·필드 구조를 유지하여
-common.multi_layer_net_extend.MultiLayerNetExtend 로 저장된다.
-"""
+"""Competition 모델 클래스: MultiLayerNetExtend."""
 import numpy as np
 from collections import OrderedDict
 from common.layers import Relu, Sigmoid, Affine, SoftmaxWithLoss, Dropout, BatchNormalization
