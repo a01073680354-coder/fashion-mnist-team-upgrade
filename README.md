@@ -2,7 +2,7 @@
 
 이 저장소는 Fashion-MNIST 의류 이미지 분류 모델의 성능을 개선하고, 교수님의 Competition 평가에 사용할 모델을 준비하기 위해 구성하였습니다. 기존 신경망을 기준으로 학습 절차를 정리하고, 은닉층과 학습 조건을 자동으로 변경하는 탐색 프로그램을 구현하였습니다.
 
-**상세 개발 과정, 모든 실험 조건, 실행 방법, 제출 점검 및 팀 발표용 설명은 [02. 상세 개발 과정 · 실험 기록 · Competition 가이드](FashionMNIST_Competition_Upgrade/README.md)에 정리하였습니다.**
+**상세 개발 과정, 실험 조건, 실행 방법과 결과 분석은 [02. 상세 개발 과정 · 실험 기록 · Competition 가이드](FashionMNIST_Competition_Upgrade/README.md)에 정리하였습니다.**
 
 ## 1. 모델 개선 결과
 
@@ -63,11 +63,11 @@ python deep_search.py --mode smoke
 
 **01. 현재 README**에서 프로젝트 목적과 작업 흐름, 주요 결과를 확인할 수 있습니다.
 
-**02. [상세 개발 과정 · 실험 기록 · Competition 가이드](FashionMNIST_Competition_Upgrade/README.md)**에서 세부 실험 설정, 최종 후보 비교, 모의 Competition 검증, 제출 관리 및 발표용 질의응답을 확인할 수 있습니다.
+**02. [상세 개발 과정 · 실험 기록 · Competition 가이드](FashionMNIST_Competition_Upgrade/README.md)**에서 세부 실험 설정, 최종 후보 비교, 모의 Competition 검증과 개발 과정 요약을 확인할 수 있습니다.
 
 ## 참고 자료
 
 - [Fashion-MNIST 공식 데이터셋](https://github.com/zalandoresearch/fashion-mnist)
 - [밑바닥부터 시작하는 딥러닝 참고 코드](https://github.com/WegraLee/deep-learning-from-scratch)
 
-> 기존 팀에서 제시한 결과, 최초 참고 코드, 이번 심층 탐색의 실측 결과는 구분하여 기록하였습니다. 팀원별 기여는 실제 작업 내역을 기준으로 정리하였습니다.
+> 기존 모델의 기록과 이번 심층 탐색의 실측 결과를 구분하여 작성하였습니다.
