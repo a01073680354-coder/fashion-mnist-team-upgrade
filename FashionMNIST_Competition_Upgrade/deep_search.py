@@ -1,14 +1,4 @@
-"""Fashion-MNIST 3-stage deep hyperparameter search (NumPy + existing course modules).
-
-Run on a machine that already has the Fashion-MNIST four gzip files:
-    python deep_search.py --budget deep --promote
-
-Do not use the test set to rank configurations. A single selected finalist gets one
-held-out test evaluation. Optionally promote only when both old validation and
-held-out test scores improve; do not repeat searches based on that test result.
-
-Outputs are incremental and can resume on the same budget/seed/output directory.
-"""
+"""Three-stage Fashion-MNIST search with validation-based selection and resume support."""
 from __future__ import annotations
 
 import argparse
@@ -42,7 +32,6 @@ STRUCTURES = [
     [256, 256, 256, 128], [256, 256, 128, 64],
     [384, 256, 128, 64], [512, 256, 128, 64],
 ]
-# A larger budget is deliberately split into successive, more expensive rounds.
 BUDGET = {
     "standard": {"screen_n": 40, "screen_train": 7000, "screen_val": 2500,
                  "screen_epochs": 3, "medium_n": 8, "medium_train": 22000,
@@ -122,7 +111,6 @@ def make_config(hidden, lr, decay, dropout, batch, batchnorm, schedule):
 
 
 def make_candidates(count, seed):
-    # Always include interpretable controls and the current baseline.
     controls = [dict(BASELINE)]
     for hidden in STRUCTURES:
         controls.append(make_config(hidden, .0025, 5e-7, .2, 100, True, "constant"))
@@ -188,7 +176,6 @@ def run_one(config, xtrain, ytrain, xval, yval, epochs, patience, seed, model_pa
     not_improved = 0
     last_epoch = 0
     for _ in range(trainer.max_iter):
-        # Change LR at the start of each epoch, without any new dependencies.
         if trainer.current_iter % trainer.iter_per_epoch == 0:
             epoch_index = trainer.current_iter // trainer.iter_per_epoch
             frac = epoch_index / max(epochs - 1, 1)
@@ -239,7 +226,6 @@ def save_csv(path, rows):
 
 
 def choose_diverse(rows, n):
-    """Prioritize validation accuracy without filling a round with one architecture."""
     ranked = sorted((r for r in rows if r["status"] == "ok"),
                     key=lambda r: float(r["best_val"]), reverse=True)
     selected, count_per_hidden = [], {}
@@ -403,7 +389,6 @@ def main():
     print("최고 설정:", result["best_config"], flush=True)
 
     if new_val > reference:
-        # Test set is opened only after final validation winner has been chosen.
         test_x, test_y = load_mnist(str(folder), kind="t10k")
         test_x = test_x.astype(np.float32) / 255.0
         with best_model.open("rb") as f:
