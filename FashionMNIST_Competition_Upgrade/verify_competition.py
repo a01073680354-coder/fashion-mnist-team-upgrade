@@ -1,7 +1,4 @@
-"""제출 전에 모델 직렬화·예측 인터페이스를 점검하는 도구.
-
-교수자가 배포한 Competition 실행 프로그램과 동일한 검사는 아니다.
-"""
+"""PKL 재로딩과 예측 인터페이스를 점검합니다."""
 import argparse
 import pickle
 from pathlib import Path
