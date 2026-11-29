@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.conda/
+fashion-mnist/
+Competition/
+Competition_smoke/
+*.pkl
