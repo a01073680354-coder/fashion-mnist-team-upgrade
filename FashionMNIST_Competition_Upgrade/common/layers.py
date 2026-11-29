@@ -1,8 +1,4 @@
-"""교재 방식과 같은 계층 이름/상태를 사용하는 MLP 구성 요소.
-
-Competition용 객체가 다른 환경에서 읽히도록 기본 클래스 이름과
-중요한 속성을 MultiLayerNetExtend의 기존 구조에 맞춘다.
-"""
+"""MultiLayerNetExtend의 기본 계층 구현."""
 import numpy as np
 from common.functions import sigmoid, softmax, cross_entropy_error
 
