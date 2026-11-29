@@ -1,4 +1,4 @@
-"""Three-stage Fashion-MNIST search with validation-based selection and resume support."""
+"""검증 정확도 기준 3단계 모델 탐색 및 결과 재사용."""
 from __future__ import annotations
 
 import argparse
