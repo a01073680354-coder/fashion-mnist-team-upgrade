@@ -76,6 +76,7 @@ def data_directory(preferred):
                             '이미 사용 중인 데이터 경로를 --data-dir에 지정하십시오. 자동 다운로드는 진행하지 않습니다.')
 
 
+# 공식 학습 세트만 훈련과 검증으로 분리하고 테스트 세트는 읽지 않는다.
 def load_train_validation(folder, seed):
     x, y = load_mnist(str(folder), kind='train')
     x = x.astype(np.float32) / 255.0
@@ -95,6 +96,7 @@ def batched_accuracy(model, data, labels, batch=512):
     return correct / len(labels)
 
 
+# 후보별 신경망 구조와 규제 기법을 설정한다.
 def new_network(config):
     return MultiLayerNetExtend(784, list(config['hidden']), 10,
                                activation='relu', weight_init_std='he',
@@ -111,6 +113,7 @@ def atomic_pickle(value, filename):
     os.replace(tmp, filename)
 
 
+# 후보의 검증 성능을 비교하고 가장 좋은 Epoch의 모델을 보존한다.
 def train_once(config, train_x, train_y, val_x, val_y, epochs, seed,
                patience=0, destination=None, verbose=False):
     np.random.seed(seed)
@@ -184,6 +187,7 @@ def result_row(identifier, stage, config, result, training_size, validation_size
     return row
 
 
+# 구조·학습률·Dropout 등을 단계적으로 탐색하는 보조 실험이다.
 def main():
     args = args_parse()
     if not (0 <= args.baseline_val <= 1 and 0 <= args.baseline_test <= 1):
