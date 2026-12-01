@@ -487,6 +487,38 @@ accuracy: 0.9
 
 개발 배경, 모델 구조 변경, 143회 실험 기록, 모의 Competition 결과와 개발 과정 요약을 이 README에 통합하였습니다. 기존의 중복 설명 문서는 삭제하였으며, 프로젝트 요약은 저장소 최상위 [README](../README.md)에 정리하였습니다.
 
+## 16. 강의자료(9~13주차) 기술 비교 실험 — 기존 모델과 별도
+
+강의자료에서 학습한 기술을 실제로 비교할 수 있도록 [`lecture_experiments.py`](lecture_experiments.py)를 별도 추가하였습니다. 이 파일은 **기존 143회 탐색의 재현 결과가 아니며**, 최종 제출 후보 `network.pkl` 및 기존 `Competition` 모델을 저장하거나 교체하지 않습니다.
+
+| 강의 내용 | 새 실험에서 비교하는 항목 | 실험 조건 |
+|---|---|---|
+| 11주차 매개변수 갱신 | SGD·Momentum·AdaGrad·Adam | 동일한 모델 구조·데이터 분할·초기 난수 시드로 비교. 학습률은 0.0025로 통일 |
+| 12주차 가중치 초깃값 | He·Xavier | 동일한 ReLU 신경망에서 초기화만 변경; BatchNorm과 Dropout을 끄고 비교 |
+| 13주차 하이퍼파라미터 최적화 | 넓은 범위 무작위 탐색 → 우수 후보 근처 재탐색 | Adam, He, 기준 3개 은닉층 구조를 유지하며 학습률·Weight Decay·Dropout 범위를 조정 |
+
+### 16-1. 실행 방법 및 결과 해석
+
+VS Code에서 `lecture_experiments.py`를 열고 오른쪽 위 **▶ Run Python File**을 누르면 기본적으로 **합성 데이터 기반 `smoke` 점검**을 실행합니다. 실제 Fashion-MNIST 데이터 정확도를 측정하는 동작이 아니며, 결과를 프로젝트 성능이라고 보고해서는 안 됩니다.
+
+Fashion-MNIST 데이터셋이 준비되어 있다면 다음과 같이 전체 비교를 실행할 수 있습니다.
+
+```powershell
+python lecture_experiments.py --mode all
+```
+
+원하는 비교만 실행하려면 `--mode optimizers`, `--mode initialization`, `--mode refine`를 사용할 수 있습니다. 공통 옵션으로 `--train-limit`, `--val-limit`, `--epochs`, `--refine-count`, `--data-dir`, `--output-dir`를 설정할 수 있습니다.
+
+실험 결과는 기본적으로 `Lecture_Experiments/REAL/`에 `experiment_results.csv`, `epoch_history.csv`, `experiment_summary.json` 및 비교 그래프로 저장됩니다. `smoke` 결과는 `Lecture_Experiments/SMOKE/`에 따로 저장됩니다. 후보 선정에는 검증 정확도를 사용하고 **교수님 모의 Competition 데이터와 공식 테스트 데이터는 이 비교 실험에 사용하지 않습니다.**
+
+**검증 상태:** 합성 데이터로 네 Optimizer, 두 초기화, 넓은 범위·좁은 범위 탐색의 실행·결과 저장을 점검하였습니다. 실제 Fashion-MNIST를 이용한 추가 비교 실험은 아직 실행하지 않았습니다. 따라서 기존 최종 검증 90.79%, 전체 테스트 90.23%, 모의 Competition 90% 수치를 변경하지 않습니다.
+
+### 16-2. 강의자료 적용 여부 구분
+
+역전파·Affine·ReLU·Softmax-with-Loss, Optimizer 4종 클래스, He·Xavier 초기화, Batch Normalization, Dropout, Weight Decay, 미니배치 및 검증 데이터 분리는 기존 코드에서 확인됩니다. 다만 덧셈·곱셈 노드를 이용한 사과 쇼핑 예제 및 수치 미분과 역전파의 별도 기울기 일치 비교 실험은 이 Competition 프로젝트에서 별도로 수행한 내용이 아닙니다.
+
+교수님이 다시 배포한 `Competition_Code_NeuralNet(1).py`는 이전 파일과 비교해 **10조 PKL 저장 예시에 주석 한 줄만 추가**되었습니다. `test_data(1).pkl`, `network_Team10(1).pkl`은 이전 파일과 내용이 완전히 같습니다. 평가 코드의 데이터 읽기 방식과 `network.accuracy(x_test, t_test)` 계산 방식은 변경되지 않았습니다. 따라서 **교수님 평가 코드를 수정하지 않고 제출용 모델을 해당 입력 방식에 맞춘 기존 대응 방법을 유지합니다.**
+
 ## 참고 자료
 
 - [Fashion-MNIST 공식 데이터셋](https://github.com/zalandoresearch/fashion-mnist)
