@@ -29,6 +29,7 @@ def arguments():
     return p.parse_args()
 
 
+# 가짜 이미지는 실행 점검용이며 Fashion-MNIST 성능으로 보고하지 않는다.
 def smoke_dataset(seed):
     rng = np.random.RandomState(seed)
     centers = rng.normal(0.5, 0.15, (10, 784)).astype(np.float32)
@@ -38,6 +39,7 @@ def smoke_dataset(seed):
     return x[:180], labels[:180], x[180:], labels[180:]
 
 
+# 동일 데이터·시드로 Optimizer와 초기화를 비교하고 검증 정확도를 기록한다.
 def measure(config, x_train, y_train, x_val, y_val, epochs, seed):
     np.random.seed(seed)
     network = MultiLayerNetExtend(
@@ -82,6 +84,7 @@ def run_group(group, configs, data, epochs, seed, results, histories):
     return sorted(results[-len(configs):], key=lambda r: r["best_validation"], reverse=True)
 
 
+# 넓은 학습률·가중치 감소·Dropout 범위를 대상으로 후보를 생성한다.
 def coarse_candidates(count, hidden, seed):
     rng = random.Random(seed + 900)
     configs = [candidate(hidden)]
@@ -93,6 +96,7 @@ def coarse_candidates(count, hidden, seed):
     return configs
 
 
+# 첫 단계에서 검증 성능이 좋은 후보 주변으로 범위를 좁혀 다시 탐색한다.
 def nearby_candidates(best, count, seed):
     rng = random.Random(seed + 901)
     configs = [dict(best)]
@@ -141,6 +145,7 @@ def save_outputs(folder, results, histories, smoke):
         plt.close(fig)
 
 
+# 실제 비교는 --mode all, 단순 기능 점검은 기본값 --mode smoke로 실행한다.
 def main():
     args = arguments()
     if min(args.epochs, args.train_limit, args.val_limit, args.refine_count) < 1:
