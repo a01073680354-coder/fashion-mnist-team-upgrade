@@ -23,6 +23,7 @@ class Trainer:
         self.current_epoch = 0
         self.train_loss_list, self.train_acc_list, self.test_acc_list = [], [], []
 
+    # 미니배치를 무작위 추출해 기울기를 계산하고 Optimizer로 가중치를 갱신한다.
     def train_step(self):
         ids = np.random.choice(self.train_size, self.batch_size, replace=True)
         grads = self.network.gradient(self.x_train[ids], self.t_train[ids])
@@ -45,6 +46,7 @@ class Trainer:
                 print(f'Epoch {self.current_epoch}: train={self.train_acc_list[-1]:.4f} val={self.test_acc_list[-1]:.4f}')
         return loss
 
+    # 설정된 Epoch 수만큼 train_step을 반복한다.
     def train(self):
         for _ in range(self.max_iter):
             self.train_step()
