@@ -74,6 +74,7 @@ def resolve_data_dir(provided):
     return repo / 'data' / 'fashion'
 
 
+# 학습용 60,000장을 훈련·검증으로 나누고, 별도 테스트 세트는 모델 선택에 사용하지 않는다.
 def load_dataset(path, seed):
     x, t = load_mnist(path, kind='train')
     x = x.astype(np.float32) / 255.0
@@ -89,6 +90,7 @@ def load_test_dataset(path):
     return x_test.astype(np.float32) / 255.0, t_test
 
 
+# 교재 5~6장의 ReLU·He 초기화·배치 정규화·Dropout·가중치 감소를 설정한다.
 def make_network(hidden, decay, dropout, use_bn=True, use_dropout=True):
     return MultiLayerNetExtend(
         input_size=784,
@@ -138,6 +140,7 @@ def save_csv(path, header, rows):
         writer.writerows(rows)
 
 
+# 매 Epoch 검증 정확도를 측정하고 가장 좋은 시점의 가중치를 저장한다.
 def fit_with_trainer(train_x, train_t, val_x, val_t, hidden, config,
                      epochs, out=None, filename=None, keep_history=True, quiet=False):
     np.random.seed(config['seed'])
@@ -194,6 +197,7 @@ def save_training_plot(path, history):
     fig.tight_layout(); fig.savefig(path, dpi=160); plt.close(fig)
 
 
+# 정해진 후보들을 비교하되, 테스트 세트 대신 검증 점수만으로 선택한다.
 def search_candidates(x_train, t_train, x_val, t_val, args, output):
     x_small, t_small = x_train[:12000], t_train[:12000]
     xv_small, tv_small = x_val[:2000], t_val[:2000]
@@ -257,6 +261,7 @@ def smoke_data(seed):
     return x, t, xv, tv
 
 
+# 실행 옵션에 따라 기능 점검, 기준 모델 학습, 구조 탐색을 분리한다.
 def main():
     args = parse_args()
     if args.epochs < 1 or args.batch_size < 2 or args.search_epochs < 1:
