@@ -56,6 +56,18 @@
 
 실행 옵션과 세부 실험 방법은 [02. 상세 개발 기록의 8절](FashionMNIST_Competition_Upgrade/README.md)에 정리하였습니다.
 
+### 수업 기술 비교 실험
+
+9~13주차 강의 내용의 적용 여부를 확인하기 위해 [`lecture_experiments.py`](FashionMNIST_Competition_Upgrade/lecture_experiments.py)를 별도로 추가하였습니다. 기존 143회 탐색과 Competition 제출용 모델을 변경하지 않는 실험입니다.
+
+| 비교 항목 | 내용 |
+|---|---|
+| Optimizer | SGD, Momentum, AdaGrad, Adam 성능 비교 |
+| 초기화 | He, Xavier 초기화 비교 |
+| 하이퍼파라미터 | 넓은 범위에서 후보 탐색 후 좋은 후보 주변으로 범위를 좁혀 재탐색 |
+
+**VS Code ▶ 버튼으로 파일을 바로 실행하면 합성 데이터 점검(`smoke`)만 수행합니다. 실제 Fashion-MNIST 비교 실험은 `python lecture_experiments.py --mode all`로 실행해야 하며, 데이터셋이 필요합니다.** 실제 데이터 비교 결과는 아직 측정·확인하지 않았으며, 합성 데이터 점검 수치를 성능 결과로 사용하지 않습니다.
+
 ## 5. Competition 준비 상태
 
 교수님이 제공한 `Competition_Code_NeuralNet.py`와 10장 샘플 `test_data.pkl`을 사용해 제출용 `network_Team5.pkl`의 정확도 **90%(9/10)**를 확인하였습니다.
