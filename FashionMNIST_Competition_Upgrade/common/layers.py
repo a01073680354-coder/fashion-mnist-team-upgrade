@@ -31,6 +31,7 @@ class Sigmoid:
         return dout * self.out * (1 - self.out)
 
 
+# 선형변환 y=xW+b의 순전파와 dW/db 계산을 담당한다.
 class Affine:
     def __init__(self, W, b):
         self.W, self.b = W, b
@@ -49,6 +50,7 @@ class Affine:
         return dx.reshape(*self.original_x_shape)
 
 
+# Softmax와 교차 엔트로피를 묶어 역전파 시작 기울기를 만든다.
 class SoftmaxWithLoss:
     def __init__(self):
         self.loss, self.y, self.t = None, None, None
@@ -70,6 +72,7 @@ class SoftmaxWithLoss:
         return dx * dout
 
 
+# 학습 중 무작위 뉴런을 제외하고 추론할 때는 평균 크기를 보정한다.
 class Dropout:
     def __init__(self, dropout_ratio=0.5):
         self.dropout_ratio = dropout_ratio
@@ -85,6 +88,7 @@ class Dropout:
         return dout * self.mask
 
 
+# 미니배치 통계로 활성값을 정규화하고 추론 시 누적 통계를 사용한다.
 class BatchNormalization:
     def __init__(self, gamma, beta, momentum=0.9, running_mean=None, running_var=None):
         self.gamma, self.beta = gamma, beta
