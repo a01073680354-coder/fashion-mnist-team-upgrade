@@ -41,6 +41,7 @@ class MultiLayerNetExtend:
         self.layers['Affine' + str(idx)] = Affine(self.params['W' + str(idx)], self.params['b' + str(idx)])
         self.last_layer = SoftmaxWithLoss()
 
+    # 예측 시 BatchNorm·Dropout은 추론 모드로 사용한다.
     def predict(self, x, train_flg=False):
         for name, layer in self.layers.items():
             if 'Dropout' in name or 'BatchNorm' in name:
@@ -49,6 +50,7 @@ class MultiLayerNetExtend:
                 x = layer.forward(x)
         return x
 
+    # 교차 엔트로피 손실에 L2 가중치 감소 항을 더한다.
     def loss(self, x, t, train_flg=False):
         scores = self.predict(x, train_flg=train_flg)
         weight_decay = 0
@@ -57,6 +59,7 @@ class MultiLayerNetExtend:
             weight_decay += 0.5 * self.weight_decay_lambda * np.sum(W ** 2)
         return self.last_layer.forward(scores, t) + weight_decay
 
+    # 확률이 아닌 클래스별 점수에서 argmax를 선택해 분류 정확도를 계산한다.
     def accuracy(self, X, T):
         y = np.argmax(self.predict(X, train_flg=False), axis=1)
         if T.ndim != 1:
@@ -76,6 +79,7 @@ class MultiLayerNetExtend:
                     grads[key] = numerical_gradient(loss_fn, self.params[key])
         return grads
 
+    # 순전파 뒤 SoftmaxWithLoss부터 계층을 역순으로 따라가며 오차를 역전파한다.
     def gradient(self, x, t):
         self.loss(x, t, train_flg=True)
         dout = self.last_layer.backward(1)
