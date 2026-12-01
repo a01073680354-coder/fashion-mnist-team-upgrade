@@ -7,6 +7,7 @@ import numpy as np
 from common.multi_layer_net_extend import MultiLayerNetExtend
 
 
+# PKL을 다시 로드해 출력 차원·수치 유한성·accuracy() 인터페이스를 확인한다.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', type=Path, default=Path(__file__).resolve().parent / 'Competition' / 'network_Team5.pkl')
