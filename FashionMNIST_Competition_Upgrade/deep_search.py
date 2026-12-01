@@ -65,6 +65,7 @@ def options():
     return p.parse_args()
 
 
+# 공식 Fashion-MNIST gzip 4개를 확인하며 데이터는 자동 다운로드하지 않는다.
 def locate_dataset(preferred):
     dirs = []
     if preferred:
@@ -110,6 +111,7 @@ def make_config(hidden, lr, decay, dropout, batch, batchnorm, schedule):
             "batchnorm": bool(batchnorm), "schedule": str(schedule)}
 
 
+# 수동으로 지정한 구조·학습률 등 기준 후보를 먼저 포함하고 무작위 후보를 추가한다.
 def make_candidates(count, seed):
     controls = [dict(BASELINE)]
     for hidden in STRUCTURES:
@@ -164,6 +166,7 @@ def atomic_save(model, path):
     os.replace(temp, path)
 
 
+# 각 후보의 학습률 조정·검증·최고 Epoch 체크포인트를 관리한다.
 def run_one(config, xtrain, ytrain, xval, yval, epochs, patience, seed, model_path=None, verbose=False):
     np.random.seed(seed)
     net = network(config)
@@ -225,6 +228,7 @@ def save_csv(path, rows):
     os.replace(tmp, path)
 
 
+# 검증 정확도와 구조 다양성을 기준으로 다음 탐색 단계의 후보를 선별한다.
 def choose_diverse(rows, n):
     ranked = sorted((r for r in rows if r["status"] == "ok"),
                     key=lambda r: float(r["best_val"]), reverse=True)
@@ -245,6 +249,7 @@ def choose_diverse(rows, n):
     return selected
 
 
+# 실험별 CSV를 저장해 중단 이후에도 완료된 후보의 결과를 재사용한다.
 def stage_run(stage, configs, xtr, ytr, xva, yva, epochs, patience, output, seed,
               checkpoint=False, fresh=False):
     csv_path = output / f"{stage}_results.csv"
@@ -336,6 +341,7 @@ def smoke(args):
     print("[통과] 학습·검증·모델 저장·재로딩:", path, stats)
 
 
+# 120→18→5 등 탐색 단계를 수행하고, 최종 후보 결정 후에만 테스트 데이터를 평가한다.
 def main():
     args = options()
     if args.mode == "smoke":
