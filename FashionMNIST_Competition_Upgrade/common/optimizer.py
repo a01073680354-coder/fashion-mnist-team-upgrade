@@ -2,6 +2,7 @@
 import numpy as np
 
 
+# SGD·Momentum·AdaGrad·Adam은 동일한 params/grads 인터페이스로 비교할 수 있다.
 class SGD:
     def __init__(self, lr=0.01):
         self.lr = lr
